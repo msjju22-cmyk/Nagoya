@@ -164,6 +164,40 @@ button{font-family:inherit}
 .lk a{font-size:12.5px;text-decoration:none;color:var(--ai-2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--paper)}
 .lk a.tel{background:#eaf4ee;border-color:#cfe5d7;color:var(--cedar);font-weight:600}
 .lk a:hover{border-color:var(--ai-2)}
+
+/* 지금·다음 카드 */
+.nowc{background:linear-gradient(180deg,#24375f,#1b2a4a);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.nowc .wrap{padding-top:14px;padding-bottom:16px}
+.nowc-in{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-items:start}
+.nowc-col{min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.nowc-col.nx{border-color:rgba(217,162,43,.5)}
+.nowc-l{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--shu);color:#fff;margin-bottom:5px}
+.nowc-col.nx .nowc-l{background:var(--hida);color:#1b2a4a}
+.nowc-col b{display:block;font-size:15px;line-height:1.35;word-break:keep-all}
+.nowc-col small{display:block;font-size:12.5px;color:var(--ai-ink);margin-top:3px}
+.nowc-col .nc-tr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:#aebad6;margin-top:5px}
+.nowc-btn{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.nowc-btn a,.nowc-btn button{font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.nowc-btn a.go{background:var(--hida);border-color:var(--hida);color:#1b2a4a}
+.nowc-btn [hidden]{display:none}
+@media (max-width:420px){.nowc-in{grid-template-columns:1fr}}
+/* 택시 카드 */
+.taxi-btns{display:flex;flex-direction:column;gap:8px}
+.taxi-btns button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font:inherit;background:var(--snow);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;color:var(--sumi)}
+.taxi-btns button b{display:block;font-size:15px}.taxi-btns button small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+.taxi-btns button.on{border-color:var(--hida);box-shadow:inset 0 0 0 1px var(--hida)}
+.taxi-btns em{font-style:normal;font-size:11.5px;font-weight:700;color:#1b2a4a;background:var(--hida);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.lk button.taxi-b{font:inherit;font-size:12.5px;cursor:pointer;color:#1b2a4a;border:1px solid #ecd59a;border-radius:999px;padding:3px 11px;background:#fbf1d6;font-weight:600}
+.taxi-ov{position:fixed;inset:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+.taxi-ov[hidden]{display:none}
+.taxi-card{width:100%;max-width:640px;text-align:center}
+.taxi-ask{font-family:var(--f-mincho);font-weight:800;font-size:clamp(26px,7vw,40px);color:var(--shu);line-height:1.3}
+.taxi-ko{font-size:14px;color:var(--mute);margin:6px 0 26px}
+.taxi-card h2{font-family:var(--f-mincho);font-weight:800;font-size:clamp(30px,9vw,54px);line-height:1.25;color:#111;word-break:keep-all}
+.taxi-addr{font-size:clamp(20px,5.6vw,30px);font-weight:700;color:#111;margin-top:18px;line-height:1.45;word-break:keep-all}
+.taxi-tel{font-size:clamp(18px,5vw,26px);margin-top:14px;color:#222}
+.taxi-tel a{color:inherit}
+.taxi-x{margin-top:34px;font:inherit;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--snow);border-radius:12px;padding:10px 26px;cursor:pointer}
 .row.now .tm{color:var(--shu)}
 .row.now .bd{border-left-color:var(--shu)}
 .nowtag{font-size:11px;color:#fff;background:var(--shu);border-radius:999px;padding:1px 8px}
@@ -584,6 +618,14 @@ footer b{font-family:var(--f-mincho);font-weight:800;color:var(--ai);font-size:1
   </div>
 </section>
 
+<section class="nowc" id="nowc" hidden aria-label="지금 일정">
+  <div class="wrap"><div class="nowc-in">
+    <div class="nowc-col"><span class="nowc-l">지금</span><b id="ncNow"></b><small id="ncNowT"></small></div>
+    <div class="nowc-col nx"><span class="nowc-l" id="ncNxL">다음</span><b id="ncNx"></b><small id="ncNxT"></small><span class="nc-tr" id="ncNxTr"></span></div>
+    <div class="nowc-btn"><a class="go" id="ncGo" target="_blank" rel="noopener">🧭 다음 장소 길찾기</a><button data-go="plan">오늘 일정 전체</button><button id="ncTaxi" hidden>🚕 숙소 택시 카드</button></div>
+  </div></div>
+</section>
+
 <div class="wrap">
 
   <section class="sec" id="line" style="padding-top:28px">
@@ -737,6 +779,22 @@ footer b{font-family:var(--f-mincho);font-weight:800;color:var(--ai);font-size:1
       <div class="tool-h"><h3>❄️ 여행 게임 · 눈 보러 가는 길</h3><span class="tool-s">5일 일정을 따라 달리며 맛집 모으기 →</span></div>
       <p class="tool-note">화면을 누르면 점프! 미소카츠부터 시라카와고 눈까지, 출발 전에 가족끼리 한 판씩.</p>
     </a>
+
+    <div class="tool panel" id="taxi">
+      <div class="tool-h"><h3>🚕 택시 기사님께 보여주기</h3><span class="tool-s">숙소 이름·주소를 일본어로 크게</span></div>
+      <div class="taxi-btns" id="taxiBtns"></div>
+      <p class="tool-note">누르면 화면 가득 일본어 주소가 떠요. 폰을 기사님께 그대로 보여주세요. 인터넷 없이도 열려요.</p>
+    </div>
+    <div class="taxi-ov" id="taxiOv" hidden role="dialog" aria-modal="true" aria-label="택시 기사님께 보여줄 주소">
+      <div class="taxi-card">
+        <p class="taxi-ask">この住所までお願いします</p>
+        <p class="taxi-ko">이 주소로 가 주세요</p>
+        <h2 id="tvName"></h2>
+        <p class="taxi-addr" id="tvAddr"></p>
+        <p class="taxi-tel" id="tvTel"></p>
+        <button class="taxi-x" id="taxiX">닫기</button>
+      </div>
+    </div>
 
     <div class="tool panel" id="prep">
       <div class="tool-h"><h3>출발 전 체크리스트</h3><span class="tool-s" id="prepSt"></span></div>
@@ -909,9 +967,15 @@ const days=[
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
 
 /* 오늘 기준 & D-day */
-const now=new Date();
-const kst=new Date(now.getTime()+(now.getTimezoneOffset()+540)*60000);
-const todayStr=kst.getFullYear()+'-'+String(kst.getMonth()+1).padStart(2,'0')+'-'+String(kst.getDate()).padStart(2,'0');
+/* 미리보기: 주소 뒤에 ?now=2026-12-19T10:30 을 붙이면 그 시각(한국·일본 시간)으로 보여요 */
+const NOW_OVR=(()=>{const m=location.search.match(/[?&]now=(\d{4}-\d\d-\d\dT\d\d:\d\d)/);return m?new Date(m[1]+':00+09:00'):null})(),PAGE_T0=Date.now();
+const nowDate=()=>NOW_OVR?new Date(NOW_OVR.getTime()+Date.now()-PAGE_T0):new Date();
+const toKst=n=>new Date(n.getTime()+(n.getTimezoneOffset()+540)*60000);
+const ymd=k=>k.getFullYear()+'-'+String(k.getMonth()+1).padStart(2,'0')+'-'+String(k.getDate()).padStart(2,'0');
+const hhmm=k=>String(k.getHours()).padStart(2,'0')+':'+String(k.getMinutes()).padStart(2,'0');
+let now=nowDate();
+let kst=toKst(now);
+let todayStr=ymd(kst);
 const start=new Date('2026-12-18T00:00:00+09:00'),end=new Date('2026-12-23T00:00:00+09:00');
 const big=document.getElementById('ddayBig'),sub=document.getElementById('ddaySub');let ratio;
 if(now<start){const dd=Math.ceil((start-now)/864e5);big.textContent='D-'+dd;sub.textContent='출발까지 '+dd+'일 남았어요';ratio=Math.max(.04,1-dd/40)}
@@ -1016,9 +1080,9 @@ function foodLink(di){if(!FOODS||!FOODS.length)return '';const k='d'+(di+1),n=FO
 /* 예약 */
 const flights=[['가는 날','12.18 금','청주','CJJ','13:55','나고야','NGO','15:40','1시간 45분','RF342'],['오는 날','12.22 화','나고야','NGO','16:40','청주','CJJ','18:45','2시간 5분','RF341']];
 const stays=[
- {n:'Vessel Inn Sakae Station',w:'나고야 사카에',a:'12.18 금 14:00',b:'12.19 토 11:00',k:'1박',q:'Vessel Inn Sakae Station Nagoya',p:'베셀인 사카에역',tel:'+81-52-955-3131'},
- {n:'Ooedo Onsen Monogatari Gero Bekkan',w:'게로온천 · 올인클루시브',a:'12.19 토 15:00',b:'12.20 일 11:00',k:'1박',q:'Ooedo Onsen Monogatari Gero Bekkan',p:'오에도온센 게로벳칸',onsen:1,tel:'+81-50-3615-3456'},
- {n:'Kuretake Inn Nagoya Hisayaodori',w:'나고야 히사야오도리',a:'12.20 일 15:00',b:'12.22 화 10:00',k:'2박',q:'Kuretake Inn Nagoya Hisayaodori',p:'쿠레타케인 히사야오도리',tel:'+81-52-962-1311'}];
+ {n:'Vessel Inn Sakae Station',w:'나고야 사카에',a:'12.18 금 14:00',b:'12.19 토 11:00',k:'1박',q:'Vessel Inn Sakae Station Nagoya',p:'베셀인 사카에역',tel:'+81-52-955-3131',jp:'ベッセルイン栄駅前',ad:'〒460-0003 愛知県名古屋市中区錦3丁目14-13',near:'地下鉄 栄駅 1番出口すぐ'},
+ {n:'Ooedo Onsen Monogatari Gero Bekkan',w:'게로온천 · 올인클루시브',a:'12.19 토 15:00',b:'12.20 일 11:00',k:'1박',q:'Ooedo Onsen Monogatari Gero Bekkan',p:'오에도온센 게로벳칸',onsen:1,tel:'+81-50-3615-3456',jp:'大江戸温泉物語 下呂別館',ad:'〒509-2207 岐阜県下呂市湯之島535',near:'JR下呂駅から車で約5分'},
+ {n:'Kuretake Inn Nagoya Hisayaodori',w:'나고야 히사야오도리',a:'12.20 일 15:00',b:'12.22 화 10:00',k:'2박',q:'Kuretake Inn Nagoya Hisayaodori',p:'쿠레타케인 히사야오도리',tel:'+81-52-962-1311',jp:'くれたけイン名古屋久屋大通',ad:'〒461-0001 愛知県名古屋市東区泉1丁目12-32',near:'地下鉄 久屋大通駅 1A出口から徒歩4分'}];
 document.getElementById('bk').innerHTML=
  '<div class="bk-sub">항공 · 에어로케이 · 성인 3</div>'+
  flights.map(f=>`<div class="pass"><div class="m"><div class="lbl">${f[0]} · ${f[1]}</div><div class="rt2 num">
@@ -1027,11 +1091,57 @@ document.getElementById('bk').innerHTML=
  '<div class="bk-sub">숙소 · 4박</div>'+
  stays.map((s,i)=>`<div class="stay${s.onsen?' onsen':''}"><div class="n num">${i+1}</div><div><div class="where">${s.w} · ${s.k}</div><h3>${s.n}</h3>
    <div class="ci num"><div><b>체크인</b>${s.a}</div><div><b>체크아웃</b>${s.b}</div></div>
-   <div class="lk">${s.tel?`<a class="tel" href="tel:${s.tel.replace(/-/g,'')}">📞 ${s.tel.replace('+81-','0')}</a>`:''}<a href="${ph(s.p)}" target="_blank" rel="noopener">블로그 사진</a><a href="${gm(s.q)}" target="_blank" rel="noopener">지도 보기</a></div></div></div>`).join('')+
+   <div class="lk"><button class="taxi-b" data-taxi="${i}">🚕 택시 카드</button>${s.tel?`<a class="tel" href="tel:${s.tel.replace(/-/g,'')}">📞 ${s.tel.replace('+81-','0')}</a>`:''}<a href="${ph(s.p)}" target="_blank" rel="noopener">블로그 사진</a><a href="${gm(s.q)}" target="_blank" rel="noopener">지도 보기</a></div></div></div>`).join('')+
  `<div class="bk-sub">투어</div><div class="bk-tour" style="grid-column:1/-1"><h3>시라카와고 · 히다 다카야마 버스투어</h3>
    <p class="num">12.21 월 · 중부전력 미라이타워 1층 앞 07:10–07:25 미팅, 07:30 정시 출발 · 한국어 가이드 · 3명</p>
    <div class="lk"><a href="${gm('Chubu Electric Power MIRAI TOWER')}" target="_blank" rel="noopener">미팅 장소 지도</a></div></div>`;
 
+
+/* --- 택시 카드 --- */
+const stayIdxOn=d=>d<'2026-12-19'?0:d<'2026-12-20'?1:2;  /* 그날 밤(마지막 날은 짐 맡긴) 숙소 */
+const taxiOv=document.getElementById('taxiOv');
+function openTaxi(i){const s=stays[i];
+  document.getElementById('tvName').textContent=s.jp;
+  document.getElementById('tvAddr').innerHTML=esc(s.ad)+(s.near?`<br><small style="font-size:.7em;font-weight:500;color:#555">${esc(s.near)}</small>`:'');
+  document.getElementById('tvTel').innerHTML=`☎ <a href="tel:${s.tel.replace(/-/g,'')}">${esc(s.tel.replace('+81-','0'))}</a>`;
+  taxiOv.hidden=false;document.body.style.overflow='hidden';
+  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>taxiOv._wl=l).catch(()=>{})}catch(e){}
+  document.getElementById('taxiX').focus()}
+function closeTaxi(){taxiOv.hidden=true;document.body.style.overflow='';try{taxiOv._wl&&taxiOv._wl.release()}catch(e){}taxiOv._wl=null}
+document.getElementById('taxiX').onclick=closeTaxi;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!taxiOv.hidden)closeTaxi()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-taxi]');if(b)openTaxi(+b.dataset.taxi)});
+function drawTaxiBtns(){const inTrip=todayStr>='2026-12-18'&&todayStr<='2026-12-22',on=inTrip?stayIdxOn(todayStr):-1;
+  document.getElementById('taxiBtns').innerHTML=stays.map((s,i)=>`<button data-taxi="${i}" class="${i===on?'on':''}"><span><b>${esc(s.jp)}</b><small>${esc(s.w)} · ${esc(s.a.slice(0,5))}~${esc(s.b.slice(0,5))}</small></span>${i===on?'<em>오늘 숙소</em>':''}</button>`).join('')}
+drawTaxiBtns();
+
+/* --- 지금·다음 일정 카드: 여행 중에만 보이고 1분마다 갱신 --- */
+const toMin=h=>{const m=/^(\d{1,2}):(\d\d)/.exec(h||'');return m?+m[1]*60+ +m[2]:null};
+const goUrl=it=>{const p=it&&PLACES[it.q];if(p)return'https://www.google.com/maps/dir/?api=1&destination='+p[1]+','+p[2]+'&destination_place_id='+p[3];return it&&it.q?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(it.q):''};
+let nowKey='';
+function nowTick(){
+  now=nowDate();kst=toKst(now);const ts=ymd(kst),dayChanged=ts!==todayStr;todayStr=ts;
+  const hm=hhmm(kst),cm=toMin(hm),di=days.findIndex(d=>d.date===todayStr),card=document.getElementById('nowc');
+  if(dayChanged){[...tabsEl.children].forEach((b,i)=>b.classList.toggle('today',days[i].date===todayStr));drawTaxiBtns()}
+  if(di<0){card.hidden=true;return}
+  const its=days[di].items;let ci=-1;its.forEach((it,k)=>{if(it.h&&it.h<=hm)ci=k});
+  let nx=null,nxTomorrow=false;for(let k=ci+1;k<its.length;k++)if(its[k].h){nx=its[k];break}
+  if(!nx&&days[di+1]){nx=days[di+1].items.find(it=>it.h)||null;nxTomorrow=!!nx}
+  const cur_=ci>=0?its[ci]:null;
+  document.getElementById('ncNow').textContent=cur_?cur_.n:'오늘 일정 시작 전';
+  document.getElementById('ncNowT').textContent=cur_?(cur_.t||cur_.h):days[di].title;
+  const nxEl=document.getElementById('ncNx'),nxT=document.getElementById('ncNxT'),nxTr=document.getElementById('ncNxTr');
+  if(nx){nxEl.textContent=nx.n;
+    let left='';if(nxTomorrow)left='내일 '+nx.h;else{const d=toMin(nx.h)-cm;left=nx.h+' · '+(d<=0?'곧':d<60?d+'분 후':Math.floor(d/60)+'시간'+(d%60?' '+d%60+'분':'')+' 후')}
+    nxT.textContent=left;nxTr.textContent=nx.tr||'';nxTr.hidden=!nx.tr}
+  else{nxEl.textContent='집으로! 수고 많았어요';nxT.textContent='';nxTr.hidden=true}
+  const go=document.getElementById('ncGo'),gu=goUrl(nx&&nx.q?nx:cur_);go.hidden=!gu;if(gu)go.href=gu;
+  const tx=document.getElementById('ncTaxi');tx.hidden=false;tx.onclick=()=>openTaxi(stayIdxOn(todayStr));
+  card.hidden=false;
+  const key=di+'|'+ci;if(key!==nowKey){const first=!nowKey;nowKey=key;if(!first&&cur===di)renderDay(cur)}
+}
+nowTick();setInterval(nowTick,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)nowTick()});
 
 /* 구글 포토 공유 앨범 링크: 앨범을 만든 뒤 아래 따옴표 안에 링크를 붙여넣으세요 */
 const ALBUM_URL='';
